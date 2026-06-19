@@ -21,7 +21,14 @@ const Header = ({ user }: { user: User }) => {
 
   const handleLogout = () => {
     setShowDropdown(false);
-    navigate('/login');
+    localStorage.removeItem("isLoggedIn");
+    localStorage.removeItem("userRole");
+    localStorage.removeItem("token");
+    localStorage.removeItem("userName");
+    localStorage.removeItem("userId");
+    localStorage.clear();
+    navigate('/login',{replace:true});
+    window.location.reload();
   };
 
   const handleSettings = () => {
