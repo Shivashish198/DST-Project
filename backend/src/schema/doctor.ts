@@ -1,7 +1,7 @@
 import mongoose, { Schema, Types, Document } from 'mongoose'
 import bcrypt from 'bcryptjs'
 
-interface IDoctor extends Document{
+export interface IDoctor extends Document{
 
     name: string,
     email: string,

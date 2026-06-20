@@ -24,7 +24,8 @@ const Login = () => {
       credentials: "include",
       body: JSON.stringify({
         id,
-        password
+        password,
+        role
       })
     });
 

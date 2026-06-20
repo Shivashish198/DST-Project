@@ -1,8 +1,8 @@
-import mongoose from 'mongoose'
+import mongoose, { Document } from 'mongoose'
 import validator from 'validator'
 import bcrypt from 'bcryptjs'
 
-interface IPatient extends Document{
+export interface IPatient extends Document{
 
     name: string,
     password: string,
