@@ -1,6 +1,6 @@
 import React from 'react';
 import { Calendar, Activity, FileText, ChevronRight, Sun } from 'lucide-react';
-import { useOutletContext } from 'react-router-dom';
+import { useOutletContext, useNavigate } from 'react-router-dom';
 
 interface PatientDashboardData {
   name: string;
@@ -30,6 +30,7 @@ const PatientHome = () => {
 
   const patientName = context?.user?.name || 'Patient';
   const patientData = context?.dashboardData;
+  const navigate = useNavigate();
 
   const getGreeting = () => {
     const hr = new Date().getHours();
@@ -51,11 +52,13 @@ const PatientHome = () => {
             <span className="font-medium">{getGreeting()}, {patientName}</span>
           </div>
           <h2 className="text-3xl font-bold mb-4">How are you feeling today?</h2>
-          <p className="max-w-md opacity-90 mb-6">Don't forget to log your daily symptoms for better health tracking.</p>
-          <button 
-          className="bg-white text-primary px-6 py-2 rounded-xl font-bold text-sm hover:bg-gray-50 transition-colors">
-            Check-in Now
-          </button>
+          <p className="max-w-md opacity-90 mb-6 block">Don't forget to log your daily symptoms for better health tracking.</p>
+          <button
+        onClick={() => navigate('/dashboard/patient/checkin')}
+        className="bg-white text-primary px-6 py-2 rounded-xl font-bold text-sm hover:bg-gray-50 transition-colors"
+      >
+        Check-in Now
+      </button>
         </div>
         <div className="absolute right-0 bottom-0 opacity-10 translate-x-1/4 translate-y-1/4">
           <Activity size={300} />
